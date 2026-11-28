@@ -585,8 +585,12 @@ body.port.examining #locname { display: none; }
 /* ---------- 法廷のカメラ：話者の席へ素早く横に振る（features.courtSlide の章だけ） ---------- */
 #stage.whip-r #bg, #stage.whip-r #fg, #stage.whip-r #chars { animation: whip-r .22s cubic-bezier(.2,.8,.3,1) both; }
 #stage.whip-l #bg, #stage.whip-l #fg, #stage.whip-l #chars { animation: whip-l .22s cubic-bezier(.2,.8,.3,1) both; }
-@keyframes whip-r { 0% { transform: translateX(34%); filter: blur(10px) brightness(.8); } 70% { filter: blur(1px); } 100% { transform: translateX(0); filter: none; } }
-@keyframes whip-l { 0% { transform: translateX(-34%); filter: blur(10px) brightness(.8); } 70% { filter: blur(1px); } 100% { transform: translateX(0); filter: none; } }
+@keyframes whip-r { 0% { transform: translateX(34%); } 100% { transform: translateX(0); } }
+@keyframes whip-l { 0% { transform: translateX(-34%); } 100% { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  #stage.whip-r #bg, #stage.whip-r #fg, #stage.whip-r #chars,
+  #stage.whip-l #bg, #stage.whip-l #fg, #stage.whip-l #chars { animation: none; }
+}
 
 /* ---------- 素材の差し替え待ち（背景・証拠品の画像がまだ無いとき） ---------- */
 #bg .bgl.bg-missing { background-image: linear-gradient(160deg, #1d2230, #2b2f3d 55%, #171a22) !important; }

@@ -53,7 +53,7 @@
   /* ================= ローダー（<script>タグ注入。file:// でも動く） ================= */
   var loaded = {};
   /* 公開版のブラウザキャッシュ避け。index.html の ?v= と揃える */
-  var CACHE_V = '20261128hs2';
+  var CACHE_V = '20261128hs3';
   function loadScript(src) {
     return new Promise(function (res, rej) {
       if (loaded[src]) { res(); return; }
@@ -126,7 +126,18 @@
     ch.path = function (rel) {
       if (!rel) return '';
       if (/^(\.|\/|[a-z]+:)/.test(rel)) return rel;
-      return (assets.base || 'assets/') + rel;
+      var base = assets.base || 'assets/';
+      /* http(s) ではページのディレクトリからの絶対パスにする（末尾スラッシュ無しやサブパス公開で相対パスが外れるのを防ぐ） */
+      try {
+        var loc = root.location;
+        if (loc && loc.protocol !== 'file:') {
+          var dir = loc.pathname || '/';
+          if (/\/[^/]+\.html?$/i.test(dir)) dir = dir.replace(/\/[^/]+$/, '/');
+          else if (dir.charAt(dir.length - 1) !== '/') dir += '/';
+          base = dir + base;
+        }
+      } catch (e) { }
+      return base + rel;
     };
     ch.charSrc = function (cid, face) {
       var c = chars[cid]; if (!c) return '';

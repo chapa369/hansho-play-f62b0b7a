@@ -254,7 +254,11 @@
       var stg = $('stage');
       stg.classList.remove('whip-l', 'whip-r'); void stg.offsetWidth;
       stg.classList.add(modeName === 'slide-l' ? 'whip-l' : 'whip-r');
-      clearTimeout(UI._whipT); UI._whipT = setTimeout(function () { stg.classList.remove('whip-l', 'whip-r'); }, 260);
+      clearTimeout(UI._whipT); UI._whipT = setTimeout(function () {
+        stg.classList.remove('whip-l', 'whip-r');
+        /* 一部のモバイルブラウザで animation-fill や filter が残って画面が黒くなるのを防ぐ */
+        ['bg', 'fg'].forEach(function (id) { var e = $(id); if (e) e.style.filter = ''; });
+      }, 260);
     }
     if (modeName === 'black' && !UI.fast) { var f = $('fade'); f.style.transition = 'none'; f.style.opacity = 1; void f.offsetWidth; f.style.transition = 'opacity .6s'; f.style.opacity = 0; }
   };
