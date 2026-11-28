@@ -74,11 +74,16 @@
         hints: [
           { unless: { evidence: ['monooki_lock'] }, label: 'd1_hint_monooki' },
           { unless: { flags: ['heard_jiro_night'] }, label: 'd1_hint_jiro' },
-          { unless: { talked: ['shotengai:sound', 'shotengai:six', 'shotengai:lights'] }, label: 'd1_hint_haru' },
-          { unless: { flags: ['saw_bike'] }, cond: { flags: ['yota_came'] }, label: 'd1_hint_bike' },
+          { unless: { evidence: ['certificate', 'order_slip'] }, label: 'd1_hint_slip' },
+          { unless: { flags: ['heard_konaya'] }, label: 'd1_hint_konaya' },
+          { unless: { talked: ['shotengai:sound', 'shotengai:six', 'shotengai:lights'], flags: ['heard_haru_sound', 'heard_haru_six', 'heard_haru_lights'], evidence: ['ticket'] }, label: 'd1_hint_haru' },
+          { unless: { flags: ['saw_bike'], evidence: ['ticket'] }, cond: { flags: ['yota_came'] }, label: 'd1_hint_bike' },
           { unless: { evidence: ['reflector'] }, label: 'd1_hint_roji' },
+          { unless: { evidence: ['donto_photo'] }, label: 'd1_hint_donto' },
+          { unless: { evidence: ['clock'], flags: ['heard_light_habit'] }, label: 'd1_hint_clock' },
+          { unless: { flags: ['heard_happi_new'] }, label: 'd1_hint_happi' },
           { unless: { flags: ['heard_fumi_routine', 'heard_fumi_rule'] }, label: 'd1_hint_fumi' },
-          { unless: { evidence: ['lock', 'belongings', 'jacket'] }, label: 'd1_hint_kura' }
+          { unless: { evidence: ['lock', 'belongings', 'jacket', 'autopsy', 'scene_photo', 'will'] }, label: 'd1_hint_kura' }
         ],
         hintDone: 'd1_hint_done',
         locations: {
@@ -89,13 +94,13 @@
               { id: 'cert', name: '壁の賞状', rect: [2, 2, 18, 38], label: 'd1_gek_cert' },
               { id: 'oldlock', name: '壁に掛かった古い錠', rect: [21, 7, 10, 33], label: 'd1_gek_oldlock' },
               { id: 'window', name: '通りに面した窓', rect: [44, 17, 11, 22], label: 'd1_gek_window' },
-              { id: 'slip', name: '注文控え', rect: [55, 21, 8, 11], label: 'd1_gek_slip' },
+              { id: 'slip', name: '注文控え', rect: [53, 14, 11, 20], label: 'd1_gek_slip' },
               { id: 'azuki', name: '小豆の桶', rect: [32, 38, 21, 36], label: 'd1_gek_azuki' },
-              { id: 'steamer', name: '蒸し器', rect: [54, 37, 12, 11], label: 'd1_gek_steamer' },
+              { id: 'steamer', name: '蒸し器', rect: [54, 34, 13, 15], label: 'd1_gek_steamer' },
               { id: 'kigata', name: '戸棚', rect: [53, 50, 17, 17], label: 'd1_gek_kigata' },
               { id: 'case', name: 'ガラスケース', rect: [0, 53, 44, 45], label: 'd1_gek_case' },
               { id: 'konaya', name: '作業台の打ち粉', rect: [45, 69, 22, 12], label: 'd1_gek_konaya' },
-              { id: 'monooki', name: '裏口と物置', rect: [69, 18, 9, 42], label: 'd1_gek_monooki' },
+              { id: 'monooki', name: '裏口と物置', rect: [63, 15, 15, 48], label: 'd1_gek_monooki' },
               { id: 'stairs', name: '二階への階段', rect: [78, 0, 22, 72], label: 'd1_gek_stairs' }
             ],
             topics: [
@@ -113,12 +118,12 @@
             hotspots: [
               { id: 'nail', name: '丸屋の暖簾と釘', rect: [0, 10, 20, 11], label: 'd1_sho_nail' },
               { id: 'shutter', name: '丸屋のシャッター', rect: [25, 26, 9, 37], label: 'd1_sho_shutter' },
-              { id: 'roji', name: '丸屋の東の路地', rect: [34, 44, 8, 18], label: 'd1_sho_roji' },
-              { id: 'step', name: '路地の石段', rect: [24, 60, 11, 9], label: 'd1_sho_step' },
+              { id: 'roji', name: '丸屋の東の路地', rect: [33, 38, 12, 16], label: 'd1_sho_roji' },
+              { id: 'step', name: '路地の石段', rect: [22, 54, 16, 20], label: 'd1_sho_step' },
               { id: 'lamp', name: '街灯', rect: [60, 0, 5, 62], label: 'd1_sho_lamp' },
-              { id: 'board', name: '商店街の掲示板', rect: [65, 36, 9, 26], label: 'd1_sho_board' },
-              { id: 'radio', name: 'ハルの窓口とラジオ', rect: [85, 42, 11, 13], label: 'd1_sho_radio' },
-              { id: 'bike', name: '陽太の自転車', rect: [43, 56, 14, 16], label: 'd1_sho_bike', cond: { flags: ['yota_came'] } }
+              { id: 'board', name: '商店街の掲示板', rect: [64, 34, 12, 30], label: 'd1_sho_board' },
+              { id: 'radio', name: 'ハルの窓口とラジオ', rect: [83, 40, 15, 18], label: 'd1_sho_radio' },
+              { id: 'bike', name: '陽太の自転車', rect: [41, 54, 18, 20], label: 'd1_sho_bike', cond: { flags: ['yota_came'] } }
             ],
             topics: [
               { id: 'sound', title: 'あの晩の音', label: 'd1_sho_t_sound' },
@@ -136,13 +141,13 @@
             person: { id: 'seiji', face: 'normal' },
             hotspots: [
               { id: 'clock', name: '柱時計', rect: [1, 3, 11, 31], label: 'd1_cho_clock' },
-              { id: 'switch', name: '柱のスイッチ', rect: [15.5, 41, 3, 10], label: 'd1_cho_switch' },
-              { id: 'koshi', name: '帳場格子の裏', rect: [1, 48, 12, 9], label: 'd1_cho_koshi' },
-              { id: 'desk', name: '帳場格子と机', rect: [23, 56, 16, 10], label: 'd1_cho_desk' },
-              { id: 'stamp', name: '日付印', rect: [40, 54, 6, 8], label: 'd1_cho_stamp' },
-              { id: 'phone', name: '黒電話', rect: [49, 51, 9, 11], label: 'd1_cho_phone' },
+              { id: 'switch', name: '柱のスイッチ', rect: [14, 38, 6, 16], label: 'd1_cho_switch' },
+              { id: 'koshi', name: '帳場格子の裏', rect: [1, 46, 14, 14], label: 'd1_cho_koshi' },
+              { id: 'desk', name: '帳場格子と机', rect: [22, 53, 18, 16], label: 'd1_cho_desk' },
+              { id: 'stamp', name: '日付印', rect: [38, 52, 10, 12], label: 'd1_cho_stamp' },
+              { id: 'phone', name: '黒電話', rect: [47, 48, 13, 15], label: 'd1_cho_phone' },
               { id: 'drawer', name: '帳場の引き出し', rect: [52, 64, 11, 22], label: 'd1_cho_drawer' },
-              { id: 'hibachi', name: '火鉢', rect: [30, 74, 13, 14], label: 'd1_cho_hibachi' },
+              { id: 'hibachi', name: '火鉢', rect: [28, 70, 16, 20], label: 'd1_cho_hibachi' },
               { id: 'safe', name: '金庫', rect: [0, 74, 15, 26], label: 'd1_cho_safe' }
             ],
             topics: [
@@ -163,11 +168,11 @@
             hotspots: [
               { id: 'wall', name: '白い漆喰の壁', rect: [2, 4, 26, 50], label: 'd1_kura_wall' },
               { id: 'ladder', name: '梯子と跳ね戸', rect: [40, 3, 19, 82], label: 'd1_kura_ladder' },
-              { id: 'bulb', name: '裸電球と引き紐', rect: [58, 1, 5, 18], label: 'd1_kura_bulb' },
+              { id: 'bulb', name: '裸電球と引き紐', rect: [56, 0, 9, 24], label: 'd1_kura_bulb' },
               { id: 'window', name: '明かり取りの窓', rect: [76, 2, 17, 16], label: 'd1_kura_window' },
               { id: 'door', name: '土戸と錠前', rect: [74, 22, 19, 68], label: 'd1_kura_door' },
               { id: 'nagamochi', name: '長持', rect: [7, 61, 37, 26], label: 'd1_kura_nagamochi' },
-              { id: 'zori', name: '床の草履', rect: [30, 78, 18, 12], label: 'd1_kura_zori' }
+              { id: 'zori', name: '床の草履', rect: [32, 76, 20, 16], label: 'd1_kura_zori' }
             ],
             topics: [
               { id: 'case', title: '捜査の状況', label: 'd1_kura_t_case' },
@@ -203,10 +208,11 @@
           label: 'd2_ready'
         },
         hints: [
-          { unless: { flags: ['heard_yota_story'] }, label: 'd2_hint_yota' },
+          { unless: { flags: ['heard_yota_story', 'called_mikuni'], evidence: ['watch_photo', 'app_log'] }, label: 'd2_hint_yota' },
           { unless: { evidence: ['kura_items', 'shelf_mark'] }, label: 'd2_hint_kura' },
           { unless: { flags: ['heard_will2'] }, label: 'd2_hint_suzu' },
           { unless: { flags: ['saw_tsuya'] }, label: 'd2_hint_tsuya' },
+          { unless: { evidence: ['receipt'] }, cond: { flags: ['saw_tsuya'] }, label: 'd2_hint_receipt' },
           { unless: { flags: ['got_big_photo'] }, label: 'd2_hint_photo' }
         ],
         hintDone: 'd2_hint_done',
@@ -216,7 +222,7 @@
             hotspots: [
               { id: 'vend', name: '自販機', rect: [21, 30, 15, 52], label: 'd2_dep_vend' },
               { id: 'board', name: '待機所の掲示', rect: [37, 32, 14, 24], label: 'd2_dep_board' },
-              { id: 'spot', name: '丸椅子', rect: [38, 68, 8, 14], label: 'd2_dep_spot' },
+              { id: 'spot', name: '丸椅子', rect: [36, 64, 12, 18], label: 'd2_dep_spot' },
               { id: 'riders', name: '配達バッグの自転車', rect: [51, 50, 22, 33], label: 'd2_dep_riders' }
             ]
           },
@@ -224,8 +230,8 @@
             name: '月白堂の裏口', bg: 'gekkaku_back', bgm: null,  enter: 'd2_back_enter', moves: ['kura2', 'room2', 'zashiki'],
             person: { id: 'yota', face: 'ashamed' },
             hotspots: [
-              { id: 'box', name: '経木の箱', rect: [24, 74, 12, 16], label: 'd2_back_box' },
-              { id: 'bike', name: '陽太の自転車', rect: [60, 50, 7, 18], label: 'd2_back_bike' },
+              { id: 'box', name: '経木の箱', rect: [22, 70, 16, 22], label: 'd2_back_box' },
+              { id: 'bike', name: '陽太の自転車', rect: [56, 46, 16, 30], label: 'd2_back_bike' },
               { id: 'snow', name: '路地の雪', rect: [42, 70, 25, 18], label: 'd2_back_snow' }
             ],
             topics: [
@@ -243,7 +249,7 @@
             person: { id: 'kenta', face: 'troubled' },
             hotspots: [
               { id: 'shelves', name: '棚の預かり物', rect: [0, 2, 25, 40], label: 'd2_kura_shelves' },
-              { id: 'kiri', name: '棚の上の箱', rect: [46, 10, 12, 14], label: 'd2_kura_kiri' },
+              { id: 'kiri', name: '棚の上の箱', rect: [44, 6, 16, 22], label: 'd2_kura_kiri' },
               { id: 'mark', name: '棚の一角', rect: [27, 44, 31, 18], label: 'd2_kura_mark' },
               { id: 'kigata', name: '下段の木箱', rect: [6, 72, 17, 17], label: 'd2_kura_kigata' },
               { id: 'hatch', name: '跳ね戸と梯子の上端', rect: [38, 70, 30, 22], label: 'd2_kura_hatch' }
@@ -280,7 +286,7 @@
             hotspots: [
               { id: 'altar', name: '仏壇と遺影', rect: [10, 4, 25, 34], label: 'd2_tsuya_altar' },
               { id: 'drawer', name: '仏壇の引き出し', rect: [12, 60, 24, 14], label: 'd2_tsuya_drawer' },
-              { id: 'loupe', name: '座卓の上の箱と拡大鏡', rect: [37, 67, 24, 13], label: 'd2_tsuya_loupe' },
+              { id: 'loupe', name: '座卓の上の箱と拡大鏡', rect: [36, 64, 28, 18], label: 'd2_tsuya_loupe' },
               { id: 'fumi', name: 'ふみ', rect: [62, 56, 20, 30], label: 'd2_tsuya_fumi' },
               { id: 'haru', name: 'ハル', rect: [0, 82, 14, 18], label: 'd2_tsuya_haru' },
               { id: 'gate', name: '窓の外', rect: [71, 0, 29, 54], label: 'd2_tsuya_gate' }
@@ -299,7 +305,7 @@
             person: { id: 'jiro', face: 'normal' },
             hotspots: [
               { id: 'azuki', name: '小豆の桶', rect: [32, 38, 21, 36], label: 'd2_gn_azuki' },
-              { id: 'steamer', name: '蒸し器', rect: [54, 37, 12, 11], label: 'd2_gn_steamer' }
+              { id: 'steamer', name: '蒸し器', rect: [54, 34, 13, 15], label: 'd2_gn_steamer' }
             ],
             topics: [
               { id: 'photo', title: '商店街だより', label: 'd2_gn_t_photo' },

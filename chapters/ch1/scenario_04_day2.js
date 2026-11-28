@@ -43,19 +43,52 @@
 !ret
 
 :d2_hint_yota
+!if hint_d2_yota d2_hint_yota2
 治郎> ……あいつは、腹が減ると、うちの裏に来る。すずが、割れたのをやってたからな。
+!flag hint_d2_yota
+!ret
+:d2_hint_yota2
+治郎> ……月白堂の裏口だ。駅裏の待機所にいなけりゃ、あそこへ来る。
 !ret
 :d2_hint_kura
+!if hint_d2_kura d2_hint_kura2
 治郎> ……蔵の二階は、今日から開くと、健太が言ってた。
+!flag hint_d2_kura
+!ret
+:d2_hint_kura2
+治郎> ……丸屋の蔵の二階だ。棚の預かり物と、棚の空いた一角を見ろ。
 !ret
 :d2_hint_suzu
+!if hint_d2_suzu d2_hint_suzu2
 治郎> ……すずに、会ってやってくれ。俺は、今日はまだ、会わせてもらえん。
+!flag hint_d2_suzu
+!ret
+:d2_hint_suzu2
+治郎> ……署の面会室で、すずに「遺言の続き」を訊け。
 !ret
 :d2_hint_tsuya
+!if hint_d2_tsuya d2_hint_tsuya2
 治郎> ……7時から、丸屋で通夜だ。行くなら、黒い服だ。……弁護士の服は、だいたい黒いな。
+!flag hint_d2_tsuya
+!ret
+:d2_hint_tsuya2
+治郎> ……今夜7時、丸屋の奥座敷で通夜だ。移動から行ける。
+!ret
+:d2_hint_receipt
+!if hint_d2_receipt d2_hint_receipt2
+治郎> ……奥座敷の座卓に、何か乗ってなかったか。
+!flag hint_d2_receipt
+!ret
+:d2_hint_receipt2
+治郎> ……奥座敷の座卓だ。箱の横に、拡大鏡が乗ってる。それを見ろ。
 !ret
 :d2_hint_photo
+!if hint_d2_photo d2_hint_photo2
 治郎> ……うちに、寄ってけ。見せたいもんがある。
+!flag hint_d2_photo
+!ret
+:d2_hint_photo2
+治郎> ……通夜のあと、月白堂に寄れ。商店街だよりを、見せる。
 !ret
 :d2_hint_done
 治郎> ……あとは、明日だ。

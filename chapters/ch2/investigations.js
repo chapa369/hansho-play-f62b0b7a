@@ -79,9 +79,9 @@
         },
         hints: [
           { unless: { flags: ['habit_wring'] }, label: 'd1_hint_habit' },
-          { unless: { evidence: ['autopsy', 'towel', 'hat', 'scrap'] }, label: 'd1_hint_kito' },
+          { unless: { evidence: ['autopsy', 'towel', 'hat', 'scrap', 'face_towel'] }, label: 'd1_hint_kito' },
           { unless: { evidence: ['photo', 'milk', 'vending_log', 'map'] }, label: 'd1_hint_terrace' },
-          { unless: { flags: ['hat_rule'], evidence: ['ban_notice'] }, label: 'd1_hint_yagi' },
+          { unless: { flags: ['hat_rule', 'yagi_lefthand'], evidence: ['ban_notice'] }, label: 'd1_hint_yagi' },
           { unless: { flags: ['name_origin'] }, label: 'd1_hint_name' },
           { unless: { evidence: ['stool_notice'], flags: ['kit_seen', 'gel_seen', 'shrine_blocked', 'kai_alibi', 'front_door_seen', 'back_door_seen'] }, label: 'd1_hint_greenroom' }
         ],
@@ -173,13 +173,13 @@
           { id: 'tachibana', at: 'terrace2', cond: { flags: ['pump_entered'] }, label: 'd2_tachibana' }
         ],
         hints: [
-          { unless: { flags: ['staff_door_open'] }, label: 'd2_hint_kito' },
+          { unless: { flags: ['staff_door_open'], evidence: ['staff_log'] }, label: 'd2_hint_kito' },
           { unless: { flags: ['scrap_updated'] }, label: 'd2_hint_scrap' },
-          { unless: { evidence: ['sling', 'hairpin', 'well_mark', 'well_notice'] }, label: 'd2_hint_pump' },
+          { unless: { evidence: ['sling', 'hairpin', 'well_mark', 'well_notice'], flags: ['sling_gold'] }, label: 'd2_hint_pump' },
           { unless: { flags: ['tachibana_talk'] }, label: 'd2_hint_terrace' },
           { unless: { evidence: ['uchiwa'] }, label: 'd2_hint_shrine' },
-          { unless: { flags: ['miwa_cleared'] }, label: 'd2_hint_miwa' },
-          { unless: { flags: ['yagi_cleared'] }, label: 'd2_hint_yagi' }
+          { unless: { flags: ['miwa_cleared'], evidence: ['card_ledger', 'camera_log', 'water_log'] }, label: 'd2_hint_miwa' },
+          { unless: { flags: ['yagi_cleared', 'yagi_finger'] }, label: 'd2_hint_yagi' }
         ],
         hintDone: 'd2_hint_done',
         locations: {

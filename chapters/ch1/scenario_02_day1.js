@@ -18,35 +18,117 @@
 
 :d1_hint_monooki
 !char jiro normal
+!if hint_d1_monooki d1_hint_monooki2
 治郎> ……蔵の錠な。うちの物置にも、同じのが付いてる。
 治郎> 見るなら、裏口だ。
+!flag hint_d1_monooki
+!ret
+:d1_hint_monooki2
+!char jiro normal
+治郎> ……月白堂の店の奥だ。階段の手前、裏口を見てくれ。外に物置がある。
 !ret
 :d1_hint_jiro
 !char jiro normal
+!if hint_d1_jiro d1_hint_jiro2
 治郎> ……あの晩のことなら、俺も訊かれた。警察に。
 治郎> 訊かれたことは、順番に話せる。
+!flag hint_d1_jiro
+!ret
+:d1_hint_jiro2
+!char jiro normal
+治郎> ……月白堂で、俺に「あの晩のこと」を訊け。14日の夕方だ。
+!ret
+:d1_hint_slip
+!char jiro normal
+!if hint_d1_slip d1_hint_slip2
+治郎> ……店の釘に、控えが刺してあるはずだ。すずが書いてる。
+!flag hint_d1_slip
+!ret
+:d1_hint_slip2
+!char jiro normal
+治郎> ……月白堂だ。蒸し器の横の柱に、注文控えが刺してある。
+!ret
+:d1_hint_konaya
+!char jiro normal
+!if hint_d1_konaya d1_hint_konaya2
+治郎> ……作業場の粉は、手につく。見ておけ。
+!flag hint_d1_konaya
+!ret
+:d1_hint_konaya2
+!char jiro normal
+治郎> ……月白堂の作業台だ。端に置いてある、打ち粉の箱を見ろ。
 !ret
 :d1_hint_haru
+!if hint_d1_haru d1_hint_haru2
 治郎の声が、背中でした。
 治郎> ……ハルさんは、窓口から一歩も動かん。あの通りのことは、全部あの人の耳に入ってる。
 治郎> 音と、灯りと、6時の騒ぎ。全部訊いとけ。
+!flag hint_d1_haru
+!ret
+:d1_hint_haru2
+治郎の声が、背中でした。
+治郎> ……商店街の、ハルさんの窓口だ。「あの晩の音」「丸屋の灯り」「6時ごろのこと」。三つとも訊け。
 !ret
 :d1_hint_bike
+!if hint_d1_bike d1_hint_bike2
 治郎> ……あの自転車。片っぽ、光ってなかったな。
 千景> 光って。
 治郎> ペダルの、あれだ。
+!flag hint_d1_bike
+!ret
+:d1_hint_bike2
+治郎> ……丸屋の前だ。規制線の脇に、陽太の自転車が停めてある。右のペダルを見ろ。
 !ret
 :d1_hint_roji
+!if hint_d1_roji d1_hint_roji2
 治郎> ……丸屋の東に、路地がある。蔵の裏の木戸に抜ける。
 治郎> 雪がとけて、ぬかるんでる。足もとを見とけ。
+!flag hint_d1_roji
+!ret
+:d1_hint_roji2
+治郎> ……丸屋の東側、路地の入り口だ。石段の、ぬかるみをよく見ろ。かけらが落ちてる。
+!ret
+:d1_hint_donto
+!if hint_d1_donto d1_hint_donto2
+治郎> ……どんど焼きの写真が、どこかに貼ってある。
+!flag hint_d1_donto
+!ret
+:d1_hint_donto2
+治郎> ……商店街の、ハルさんの窓口の横だ。掲示板の「商店街だより」を見ろ。
+!ret
+:d1_hint_clock
+!if hint_d1_clock d1_hint_clock2
+治郎> ……帳場の時計は、止まってるはずだ。何時を指してるか、見とけ。
+!flag hint_d1_clock
+!ret
+:d1_hint_clock2
+治郎> ……丸屋の帳場だ。左の壁に掛かってる、柱時計を見ろ。
+!ret
+:d1_hint_happi
+!if hint_d1_happi d1_hint_happi2
+治郎> ……誠司くんに、どんど焼きのことも訊け。法被の話が出るはずだ。
+!flag hint_d1_happi
+!ret
+:d1_hint_happi2
+治郎> ……丸屋の帳場で、誠司くんに「どんど焼き」を訊け。
 !ret
 :d1_hint_fumi
+!if hint_d1_fumi d1_hint_fumi2
 治郎> ……帳面のことは、ふみさんだ。
 治郎> あの人は毎日、昼すぎに線香をあげに来るはずだ。誠司くんと話してりゃ、そのうち来る。
+!flag hint_d1_fumi
+!ret
+:d1_hint_fumi2
+治郎> ……丸屋の帳場で、誠司くんに「あの晩のこと」と「蔵の錠」を訊け。ふみさんは、そのあと来る。
 !ret
 :d1_hint_kura
+!if hint_d1_kura d1_hint_kura2
 治郎> ……蔵は、刑事が見張ってる。健太だ。ハルさんの孫だ。
 治郎> あいつは、訊かれたことには正直に答える。訊かれんことは、言わん。
+!flag hint_d1_kura
+!ret
+:d1_hint_kura2
+治郎> ……蔵の一階だ。土戸の錠前を見ろ。健太には「所持品」と「解剖」と「現場写真」と「遺言」を訊け。壁も見ろ。法被のことは、通りに戻ってからだ。
 !ret
 :d1_hint_done
 治郎> ……順番は、もういい。あとは、腹だ。
@@ -175,8 +257,8 @@
 !ret
 :d1_gek_stairs
 奥の階段の上は、暗い。
-治郎/normal> ……空いてる。物置だ。
-（それ以上、何も言わなかった）
+治郎/normal> ……二階だ。空いてる。上の物置だ。
+（店の裏口にある物置とは、別の部屋に見えた）
 !ret
 :d1_gek_window
 通りに面した窓から、向かいの丸屋の店先が見える。シャッターは上がったまま。黄色い規制線。
@@ -346,6 +428,11 @@
 丸屋の東側に、人ひとり通れるくらいの路地。突き当たりに、中庭へ入る木戸が見える。
 千景> 蔵の裏に抜ける道。……鍵はかかっていない。
 ハル/normal> 木戸に鍵なんかないよ。あたしの窓からは、路地の入り口までしか見えないけどね。
+!ifnotev reflector d1_sho_roji_mud
+!ret
+:d1_sho_roji_mud
+千景> ……入り口の石段が、ぬかるんでいます。
+ハル/normal> 雪がとけたんだよ。足もと、気をつけな。
 !ret
 :d1_sho_step
 路地の入り口、木戸へ続く石段。雪がとけて、ぬかるんでいる。

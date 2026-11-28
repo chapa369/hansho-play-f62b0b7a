@@ -371,7 +371,11 @@
   function pickHint(def) {
     var hs = def.hints || [];
     for (var k = 0; k < hs.length; k++) if (!H.testCond(hs[k].unless, st) && H.testCond(hs[k].cond, st)) return hs[k].label;
-    return def.hintDone || CH.common.hintDefault;
+    /* hintDone は進行条件を満たしたときだけ。足りないのに「もういい」と出さない */
+    var inv = st.invest;
+    var ready = !def.ready || (inv && inv.ready) || H.testCond(def.ready.cond, st);
+    if (!ready) return def.hintRemain || (CH.common && CH.common.hintDefault) || def.hintDone;
+    return def.hintDone || (CH.common && CH.common.hintDefault);
   }
 
   async function doInvest(c, i, g) {
