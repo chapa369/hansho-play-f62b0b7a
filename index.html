@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0d14">
+<title>反証</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ===== ゲーム画面（1280x720 の論理座標を拡大縮小して表示） ===== -->
+  <div id="frame">
+    <div id="stage">
+      <div id="bg"><div class="bgl" id="bg-a"></div><div class="bgl" id="bg-b"></div></div>
+      <div id="chars"><div class="slot" data-pos="left"></div><div class="slot" data-pos="center"></div><div class="slot" data-pos="right"></div></div>
+      <div id="fg"></div>
+      <div id="weather"></div>
+      <div id="cg"></div>
+      <div id="showev"></div>
+      <div id="doc" class="hidden"></div>
+      <div id="hotspots" class="hidden"><div id="hs-marker" class="hidden"></div><div id="hs-lens"></div></div>
+      <div id="locname" class="hidden"></div>
+      <div id="life" class="hidden"><span class="lbl">心証</span><div class="gauge"><i></i><b></b></div></div>
+      <div id="crosstitle" class="hidden"></div>
+      <div id="popup" class="hidden"></div>
+      <div id="stampfx" class="hidden"></div>
+      <div id="fade"></div>
+      <div id="flash"></div>
+      <div id="cutin" class="hidden"></div>
+      <div id="caption" class="hidden"></div>
+      <div id="verdict" class="hidden"></div>
+      <div id="toast"></div>
+    </div>
+
+    <!-- HUD：横画面ではゲーム画面に重なり、縦画面では画面の下に移る -->
+    <div id="hud">
+      <div id="sysbar">
+        <button id="btn-record" class="sys" title="法廷記録 (R)"><span>記録</span></button>
+        <button id="btn-log" class="sys" title="バックログ (L)"><span>ログ</span></button>
+        <button id="btn-auto" class="sys" title="オート (A)"><span>オート</span></button>
+        <button id="btn-skip" class="sys" title="既読スキップ (S)"><span>スキップ</span></button>
+        <button id="btn-menu" class="sys" title="メニュー (Esc)"><span>≡</span></button>
+      </div>
+      <div id="textbox">
+        <div id="namebox" class="hidden"></div>
+        <div id="text"></div>
+        <div id="next-ind" class="hidden">▼</div>
+      </div>
+      <div id="crossbar" class="bar hidden">
+        <button id="btn-prev" class="cb arrow" title="前の証言 (←)">◀</button>
+        <button id="btn-press" class="cb press">ゆさぶる</button>
+        <button id="btn-present" class="cb present">つきつける</button>
+        <button id="btn-next" class="cb arrow" title="次の証言 (→)">▶</button>
+        <button id="btn-cross-hint" class="cb hint" title="文吾に相談">相談</button>
+      </div>
+      <div id="presentbar" class="bar hidden">
+        <button id="btn-open-present" class="cb present">法廷記録を開いて、つきつける</button>
+        <button id="btn-present-hint" class="cb hint">相談</button>
+      </div>
+      <div id="choices" class="hidden"></div>
+      <div id="deduce" class="hidden"></div>
+      <div id="investbar" class="hidden">
+        <button class="ib" data-act="examine"><b>調べる</b></button>
+        <button class="ib" data-act="move"><b>移動</b></button>
+        <button class="ib" data-act="talk"><b>話す</b></button>
+        <button class="ib" data-act="present"><b>つきつける</b></button>
+        <button class="ib hint" data-act="hint"><b>文吾に相談</b></button>
+      </div>
+      <div id="investlist" class="hidden"><div class="ttl"></div><div class="items"></div><button class="back">戻る</button></div>
+      <div id="examinebar" class="hidden"><span class="msg">気になるところを調べる</span><button class="go hidden">ここを調べる</button><button class="back">戻る</button></div>
+    </div>
+  </div>
+  <div id="port-panel"></div>
+  <!-- 縦画面の「調べる」：背景を拡大し、左右にパンする -->
+  <div id="panui" class="hidden"><button id="pan-l" aria-label="左を見る">◀</button><button id="pan-r" aria-label="右を見る">▶</button><div id="pan-ind"><i></i></div></div>
+</div>
+
+<!-- ===== 全画面の画面 ===== -->
+<div id="scr-title" class="screen">
+  <div class="kv"></div>
+  <div class="title-shade"></div>
+  <div class="title-box">
+    <div class="logo"><span class="l1">反</span><span class="l2">証</span></div>
+    <div class="catch">その証言を、ひるがえす。</div>
+    <div class="title-menu">
+      <button id="t-start" class="tbtn">はじめる</button>
+      <button id="t-continue" class="tbtn">つづきから</button>
+      <button id="t-settings" class="tbtn sub">設定</button>
+    </div>
+  </div>
+  <div class="title-foot">クリック・タップで操作　／　音が出ます（設定で調整できます）</div>
+</div>
+
+<div id="scr-chapters" class="screen hidden">
+  <div class="ch-head"><button class="back" id="ch-back">← タイトル</button><h2>章を選ぶ</h2><span class="ch-series" id="ch-series"></span></div>
+  <div id="ch-list"></div>
+</div>
+
+<div id="scr-slots" class="screen hidden">
+  <div class="ch-head"><button class="back" id="sl-back">← 戻る</button><h2 id="sl-title">ロード</h2></div>
+  <div id="sl-list"></div>
+</div>
+
+<div id="scr-settings" class="screen hidden">
+  <div class="ch-head"><button class="back" id="st-back">← 戻る</button><h2>設定</h2></div>
+  <div id="st-body"></div>
+</div>
+
+<div id="scr-gameover" class="screen hidden">
+  <div class="go-box">
+    <div class="go-big">有罪</div>
+    <p class="go-msg">心証を失った。……被告人の声は、もう誰にも届かない。</p>
+    <button id="go-retry" class="tbtn">直前からやり直す</button>
+    <button id="go-title" class="tbtn sub">タイトルへ</button>
+  </div>
+</div>
+
+<div id="scr-end" class="screen hidden">
+  <div class="end-box"><div class="end-no" id="end-no"></div><div class="end-title" id="end-title"></div><div class="end-kan">― 完 ―</div>
+  <button id="end-next" class="tbtn">章選択へ</button></div>
+</div>
+
+<!-- ===== モーダル ===== -->
+<div id="record" class="modal hidden">
+  <div class="rec-win">
+    <div class="rec-head">
+      <div class="rec-tabs"><button id="tab-ev" class="tab on">証拠品</button><button id="tab-pr" class="tab">人物</button><button id="tab-co" class="tab hidden">記憶</button></div>
+      <div id="rec-prompt" class="hidden"></div>
+      <button id="rec-close" class="close">✕</button>
+    </div>
+    <div class="rec-body">
+      <div id="rec-grid"></div>
+      <div id="rec-detail"></div>
+    </div>
+    <div class="rec-foot"><button id="rec-present" class="cb present hidden">つきつける</button></div>
+  </div>
+</div>
+
+<div id="backlog" class="modal hidden">
+  <div class="log-win"><div class="rec-head"><b>バックログ</b><button id="log-close" class="close">✕</button></div><div id="log-list"></div></div>
+</div>
+
+<div id="menu" class="modal hidden">
+  <div class="menu-win">
+    <h3>メニュー</h3>
+    <button id="m-save" class="tbtn">セーブ</button>
+    <button id="m-load" class="tbtn">ロード</button>
+    <button id="m-settings" class="tbtn">設定</button>
+    <button id="m-title" class="tbtn sub">タイトルへ戻る</button>
+    <button id="m-close" class="tbtn sub">閉じる</button>
+  </div>
+</div>
+
+<div id="confirm" class="modal hidden"><div class="cf-win"><p id="cf-msg"></p><div><button id="cf-yes" class="tbtn">はい</button><button id="cf-no" class="tbtn sub">いいえ</button></div></div></div>
+
+<div id="credits" class="hidden"><div class="cr-roll"></div></div>
+<div id="dlog" class="modal hidden"></div>
+<div id="fatal" class="hidden"></div>
+
+<!-- エンジン -->
+<script src="js/engine/core.js"></script>
+<script src="js/engine/storage.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/engine/interp.js"></script>
+<script src="js/engine/ui.js"></script>
+<script src="js/engine/invest-ui.js"></script>
+<script src="js/engine/screens.js"></script>
+<!-- 章の一覧（章データ本体は選んだときに読み込む） -->
+<script src="chapters/registry.js"></script>
+<script src="js/engine/main.js"></script>
+</body>
+</html>
