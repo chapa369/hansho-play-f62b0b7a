@@ -59,7 +59,7 @@
           '<div class="ch-kicker">' + esc(def.kicker || '') + '</div>' +
           '<div class="ch-syn">' + esc(coming ? (def.teaser || 'この章は、まだ制作中です。') : def.synopsis) + '</div>' + extra + status +
           (ok ? '<button class="tbtn ch-play">' + (cl ? 'もう一度遊ぶ' : 'この章をはじめる') + '</button>' : '');
-        if (ok) card.querySelector('.ch-play').addEventListener('click', function (e) { e.stopPropagation(); H.Sound.se('decide'); S.startChapter(def.id); });
+        if (ok) card.querySelector('.ch-play').addEventListener('click', withNavLock(function (e) { e.stopPropagation(); H.Sound.se('decide'); S.startChapter(def.id); }));
         list.appendChild(card);
       });
     },
@@ -98,6 +98,9 @@
             var doSave = function () { H.Game.save(s.slot); H.Sound.se('get'); S.slots('save', 'game'); UI.toast(label + 'にセーブしました'); };
             if (d) confirmBox(label + 'に上書きしますか？').then(function (y) { if (y) doSave(); }); else doSave();
           } else {
+            if (slotLock) return;
+            slotLock = true;
+            setTimeout(function () { slotLock = false; }, 450);
             H.Sound.se('decide');
             H.Game.load(d).catch(function (err) { console.error(err); UI.fatal(err); });
           }
@@ -151,10 +154,22 @@
     }
   };
 
+  var navLock = false;
+  var slotLock = false;
+  function withNavLock(fn) {
+    return function () {
+      if (navLock) return;
+      navLock = true;
+      try { fn.apply(this, arguments); } finally {
+        setTimeout(function () { navLock = false; }, 450);
+      }
+    };
+  }
+
   function init() {
     function b(id, f) { $(id).addEventListener('click', function (e) { e.stopPropagation(); H.Sound.unlock(); f(); }); }
-    b('t-start', function () { H.Sound.se('decide'); S.chapters(); });
-    b('t-continue', function () { H.Sound.se('decide'); S.slots('load', 'title'); });
+    b('t-start', withNavLock(function () { H.Sound.se('decide'); S.chapters(); }));
+    b('t-continue', withNavLock(function () { H.Sound.se('decide'); S.slots('load', 'title'); }));
     b('t-settings', function () { H.Sound.se('decide'); S.settings('title'); });
     b('ch-back', function () { H.Sound.se('cancel'); S.title(); });
     b('sl-back', function () { H.Sound.se('cancel'); S.back(); });

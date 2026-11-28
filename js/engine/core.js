@@ -37,7 +37,19 @@
    * 各章のファイルは HANSHO.chapter('ch2', { ... }) を呼ぶ。同じキーは浅くマージ、scenario は連結。
    */
   var parts = {};
+  var chapterSources = {};
   H.chapter = function (id, part) {
+    /* 同じファイルが二重注入されても scenario を連結しない */
+    var src = '';
+    try {
+      var cur = root.document && root.document.currentScript;
+      if (cur && cur.src) src = String(cur.src).replace(/[?#].*$/, '');
+    } catch (e) { }
+    if (src) {
+      var seen = chapterSources[id] || (chapterSources[id] = {});
+      if (seen[src]) return parts[id] || (parts[id] = { scenario: [] });
+      seen[src] = true;
+    }
     var p = parts[id] || (parts[id] = { scenario: [] });
     Object.keys(part).forEach(function (k) {
       if (k === 'scenario') { p.scenario = p.scenario.concat(part.scenario); return; }
@@ -52,26 +64,36 @@
 
   /* ================= ローダー（<script>タグ注入。file:// でも動く） ================= */
   var loaded = {};
+  var loading = {};
+  var chapterLoads = {};
   /* 公開版のブラウザキャッシュ避け。index.html の ?v= と揃える */
-  var CACHE_V = '20261128hs3';
+  var CACHE_V = '20261128hs4';
   function loadScript(src) {
-    return new Promise(function (res, rej) {
-      if (loaded[src]) { res(); return; }
+    if (loaded[src]) return Promise.resolve();
+    if (loading[src]) return loading[src];
+    loading[src] = new Promise(function (res, rej) {
       var url = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'v=' + CACHE_V;
       var s = root.document.createElement('script');
       s.src = url; s.async = false;
-      s.onload = function () { loaded[src] = true; res(); };
-      s.onerror = function () { rej(new Error('読み込みに失敗: ' + src)); };
+      s.onload = function () { loaded[src] = true; delete loading[src]; res(); };
+      s.onerror = function () { delete loading[src]; rej(new Error('読み込みに失敗: ' + src)); };
       root.document.head.appendChild(s);
     });
+    return loading[src];
   }
   H.loadChapter = function (id) {
+    if (compiled[id]) return Promise.resolve(compiled[id]);
+    if (chapterLoads[id]) return chapterLoads[id];
     var def = H.registry.get(id);
     if (!def) return Promise.reject(new Error('章が登録されていません: ' + id));
     if (def.status !== 'available') return Promise.reject(new Error('この章はまだ遊べません: ' + id));
     var p = Promise.resolve();
     def.files.forEach(function (f) { p = p.then(function () { return loadScript(def.dir + f); }); });
-    return p.then(function () { return H.compileChapter(id); });
+    chapterLoads[id] = p.then(function () { return H.compileChapter(id); }, function (e) {
+      delete chapterLoads[id];
+      throw e;
+    });
+    return chapterLoads[id];
   };
 
   /* ================= 章の組み立て ================= */
