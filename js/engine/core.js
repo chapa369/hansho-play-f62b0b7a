@@ -67,7 +67,7 @@
   var loading = {};
   var chapterLoads = {};
   /* 公開版のブラウザキャッシュ避け。index.html の ?v= と揃える */
-  var CACHE_V = '20261128hs4';
+  var CACHE_V = '20261203ch3';
   function loadScript(src) {
     if (loaded[src]) return Promise.resolve();
     if (loading[src]) return loading[src];
@@ -130,6 +130,7 @@
       //   suspectFile: 容疑者ファイル（動機・機会・アリバイ欄、晴れ／要注意の印）  suspectCutin: 疑惑のカットイン
       //   deduce: 推理の分かれ道と「推理の記録」  courtSlide: 法廷で話者の席へカメラを横スライド
       //   objectionStop: つきつけが正解のとき、カットインの前にBGMを止める（逆転曲はシナリオ側で鳴らす）
+      //   localMiss: 何もない所の文言を場所ごとに毎回（第三話）　courtSeatCam: 法廷で !char の人物の席へカメラを振り、!bg で席違いの立ち絵を消す（第三話）
       features: d.features || {}
     };
     // 位置参照：「直前のラベル＋オフセット」。シナリオを編集してもセーブ・既読がずれにくい

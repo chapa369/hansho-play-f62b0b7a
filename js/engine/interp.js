@@ -74,7 +74,8 @@
     }
     var e = CH.evidence[id]; if (!e) return null;
     return { id: id, kind: 'evidence', name: (st && st.evName[id]) || e.name, desc: (st && st.evDesc[id]) || e.desc,
-      img: e.paper ? null : CH.path(e.image || ('evidence/' + id + '.webp')), paper: e.paper || null, overlays: e.overlays || [] };
+      img: e.paper ? null : CH.path(e.image || ('evidence/' + id + '.webp')), paper: e.paper || null, overlays: e.overlays || [],
+      sound: e.sound || null };
   }
   function recordData() {
     if (!st || !CH) return { evidence: [], profiles: [], collect: null };
@@ -351,10 +352,28 @@
   async function playMiss(loc, g) {
     var inv = st.invest;
     var common = CH.common.miss || [];
-    var useLoc = loc.miss && loc.miss.length && (inv.miss % 3 === 0 || !common.length);
-    var list = useLoc ? loc.miss : common;
-    var s = list[(useLoc ? Math.floor(inv.miss / 3) : inv.miss) % list.length];
-    inv.miss++;
+    var s;
+    if (feat('localMiss')) {
+      /* 章スイッチ localMiss（第三話）：場所ごとの文言を毎回優先する。
+       * miss の要素は文字列か { text, unless, cond }。unless を満たした（＝その物を調べ終えた）行は出さない。
+       * 出せる行がなければ、unless のない行 → 共通の文言の順に使う */
+      var pool = (loc.miss || []).filter(function (m) {
+        if (typeof m === 'string') return false;
+        return (!m.unless || !H.testCond(m.unless, st)) && H.testCond(m.cond, st) && m.unless;
+      });
+      if (!pool.length) pool = (loc.miss || []).filter(function (m) { return typeof m === 'string' || (!m.unless && H.testCond(m.cond, st)); });
+      if (!pool.length) pool = common;
+      var pk = 'missLoc:' + inv.loc, n = inv[pk] || 0;
+      inv[pk] = n + 1;
+      s = pool[n % pool.length];
+      if (s && typeof s === 'object') s = s.text;
+      inv.miss++;
+    } else {
+      var useLoc = loc.miss && loc.miss.length && (inv.miss % 3 === 0 || !common.length);
+      var list = useLoc ? loc.miss : common;
+      s = list[(useLoc ? Math.floor(inv.miss / 3) : inv.miss) % list.length];
+      inv.miss++;
+    }
     var cmds = missScript(s);
     for (var k = 0; k < cmds.length; k++) {
       var c = cmds[k];
@@ -481,9 +500,27 @@
         if (!st.stack.length) throw new Error('ret: 戻り先がありません (pc=' + i + ' ' + CH.refOf(i) + ')');
         return st.stack.pop();
       case 'say': await doSay(c, i, g); return;
-      case 'bg': setBg(c.id, c.mode || 'fade'); if (c.mode === 'black' || c.mode === 'fade') await UI().sleep(c.mode === 'black' ? 700 : 350); return;
+      case 'bg':
+        setBg(c.id, c.mode || 'fade');
+        /* courtSeatCam（第三話）：法廷で背景を変えたら、その席に属さない立ち絵を消す（席でない背景では全部消す） */
+        if (feat('courtSeatCam') && st.court && !st.cg) {
+          var keep = {};
+          POSITIONS.forEach(function (p) { var sl = st.chars[p], d = sl && CH.chars[sl.id]; if (d && d.seat === c.id) keep[p] = sl; });
+          if (JSON.stringify(keep) !== JSON.stringify(st.chars)) { st.chars = keep; renderChars('cut'); }
+        }
+        if (c.mode === 'black' || c.mode === 'fade') await UI().sleep(c.mode === 'black' ? 700 : 350);
+        return;
       case 'char':
         if (!c.id) { if (c.pos === 'all') st.chars = {}; else delete st.chars[c.pos]; renderChars('auto'); return; }
+        /* courtSeatCam（第三話）：法廷で席のある人物を出したら、その席へカメラを振り、席にはその人物1人だけを中央に置く */
+        var cdef = CH.chars[c.id];
+        if (feat('courtSeatCam') && st.court && !st.cg && cdef && cdef.seat) {
+          if (st.bg !== cdef.seat) setBg(cdef.seat, seatMode(st.bg, cdef.seat));
+          var only1 = st.chars.center && st.chars.center.id === c.id && !st.chars.left && !st.chars.right;
+          st.chars = { center: { id: c.id, face: c.face } }; st.faces[c.id] = c.face;
+          renderChars(only1 ? 'face' : 'cut');
+          return;
+        }
         var cur = posOf(c.id);
         if (cur && cur !== c.pos) delete st.chars[cur];
         var same = st.chars[c.pos] && st.chars[c.pos].id === c.id;

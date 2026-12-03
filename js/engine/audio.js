@@ -169,8 +169,45 @@
       pluck(f, t, 0.5, seBus, 0.9); pluck(f * 1.5, t + 0.012, 0.32, seBus, 0.7); pluck(f * 2, t + 0.02, 0.22, seBus, 0.5);
       taiko(t, low ? 0.6 : 0.75, seBus);
       noise(0.16, low ? 0.25 : 0.4, low ? 1400 : 3000, t, 0.5);
-    }
+    },
+    /* ---- 第三話で足した音（ほかの章からは呼ばれない） ---- */
+    // 一番太鼓：重い樫の撥で、間を置かずにたたみかける
+    ichiban: function () { var t = ctx.currentTime; for (var i = 0; i < 14; i++) drum(t + i * 0.16, i % 2 ? 0.42 : 0.62, false); drum(t + 14 * 0.16, 0.7, false); },
+    // 追い出し太鼓（小野寺の手）：重い撥、最後の三打を詰める
+    oidashi_plain: function () { oidashi(false, false); },
+    // 追い出し太鼓（政吉の手）：軽い撥、最後の三打の前に一拍の空白
+    oidashi_ma: function () { oidashi(true, true); },
+    // 古いテープの追い出し（政吉の手）：ヒスを重ね、こもった音
+    oidashi_tape: function () { var t = ctx.currentTime; noise(4.2, 0.05, 5000, t, 0.4, 'highpass'); oidashi(true, true, 0.7); },
+    nibandaiko: function () { var t = ctx.currentTime; for (var i = 0; i < 10; i++) drum(t + i * 0.13, i % 3 ? 0.3 : 0.45, true); },
+    thud_wall: function () { var t = ctx.currentTime; noise(0.09, 0.9, 200, t, 0.7, 'lowpass'); tone(68, 0.28, 'sine', 0.55, t, 40); noise(0.25, 0.12, 420, t + 0.03, 3, 'bandpass'); },
+    laugh_house: function (big) { var t = ctx.currentTime, n = big === 'big' ? 26 : 14; for (var i = 0; i < n; i++) noise(0.14, 0.05 + Math.random() * 0.12, 450 + Math.random() * 600, t + i * 0.07 + Math.random() * 0.05, 2.2); },
+    laugh_big: function () { SE.laugh_house('big'); },
+    applause: function () { var t = ctx.currentTime; for (var i = 0; i < 70; i++) noise(0.03, 0.06 + Math.random() * 0.12, 2500 + Math.random() * 3500, t + Math.random() * 3, 1.4, 'bandpass'); },
+    flush: function () { var t = ctx.currentTime; noise(1.3, 0.16, 700, t, 0.5, 'bandpass'); noise(0.9, 0.08, 260, t + 0.3, 0.7, 'lowpass'); },
+    kizuchi: function () { var t = ctx.currentTime; tone(150, 0.2, 'sine', 0.5, t, 80); noise(0.2, 0.6, 900, t, 1.2); noise(0.4, 0.3, 2500, t + 0.05, 2); for (var i = 0; i < 12; i++) noise(0.3, 0.05, 500 + Math.random() * 500, t + 0.35 + i * 0.07, 2); },
+    scream_far: function () { var t = ctx.currentTime; tone(880, 0.9, 'sine', 0.09, t, 1250); tone(1250, 0.6, 'triangle', 0.04, t + 0.4, 700); noise(0.9, 0.05, 1200, t, 1, 'lowpass'); },
+    fusuma: function () { var t = ctx.currentTime; noise(0.6, 0.22, 320, t, 0.6, 'lowpass'); noise(0.5, 0.05, 1600, t + 0.05, 2); },
+    misu: function () { var t = ctx.currentTime; for (var i = 0; i < 6; i++) noise(0.03, 0.12, 3200 + i * 150, t + i * 0.05, 5); },
+    tape: function () { var t = ctx.currentTime; noise(0.03, 0.4, 1800, t, 3); noise(0.9, 0.04, 6000, t + 0.05, 0.5, 'highpass'); },
+    window_close: function () { var t = ctx.currentTime; noise(0.35, 0.18, 380, t, 0.7, 'lowpass'); noise(0.02, 0.3, 4200, t + 0.36, 4); },
+    // 古賀の録音を聴く（第三話の証拠品）：20時32分の物音とアドリブの笑い → 追い出し（間あり）
+    rec_0411: function () { var t = ctx.currentTime; noise(5.5, 0.03, 5000, t, 0.4, 'highpass'); SE.thud_wall(); setTimeout(function () { try { SE.laugh_house(); } catch (e) { } }, 900); setTimeout(function () { try { oidashi(true, true, 0.8); } catch (e) { } }, 2600); },
+    rec_0414: function () { var t = ctx.currentTime; noise(2.5, 0.03, 5000, t, 0.4, 'highpass'); SE.thud_wall(); setTimeout(function () { try { SE.laugh_house('big'); } catch (e) { } }, 900); },
+    phone_ring: function () { var t = ctx.currentTime; [0, 0.25, 1.0, 1.25].forEach(function (d) { tone(1320, 0.18, 'square', 0.05, t + d); tone(1660, 0.18, 'square', 0.03, t + d); }); }
   };
+  /* 太鼓の一打（第三話）：light は細い撥（高め・短い） */
+  function drum(t, v, light) {
+    if (light) { tone(170, 0.22, 'sine', v, t, 80); noise(0.06, v * 0.6, 900, t, 1.2); return; }
+    tone(100, 0.5, 'sine', v, t, 38); noise(0.2, v * 0.55, 170, t, 0.8, 'lowpass');
+  }
+  /* 追い出し：出てけ、出てけ（X x X .）×3 のあと、最後の三打。ma なら三打の前に一拍（0.42秒）の空白 */
+  function oidashi(ma, light, scale) {
+    var t = ctx.currentTime, b = 0.21, k = scale || 1, i, x = 0;
+    for (i = 0; i < 4; i++) { drum(t + x, 0.6 * k, light); drum(t + x + b, 0.35 * k, light); drum(t + x + 2 * b, 0.55 * k, light); x += 4 * b; }
+    x += ma ? 2 * b + b : 0;
+    for (i = 0; i < 3; i++) drum(t + x + i * b * 1.2, 0.7 * k, light);
+  }
 
   /* ---------- 風（連続音） ---------- */
   var windSrc = null;
@@ -293,6 +330,24 @@
       { type: 'pluck', vol: 0.09, seq: '. . . . . . E6 . | . . . . . . . . | . . A5 . . . . . | . . . . . . . . ' }
     ] },
     // どんど焼きの囃子：笛（高い正弦波）と締太鼓
+    /* ---- 第三話で足した曲 ---- */
+    // 寄席の昼：三味線の跳ねる出囃子風と、締太鼓の軽い刻み。4小節目の終わりに必ず半拍の休み
+    yose: { bpm: 120, voices: [
+      { type: 'pluck', vol: 0.23, seq: 'D5 . Eb5 G5 . A5 G5 . | Bb5 . A5 G5 . Eb5 D5 . | G5 . A5 Bb5 . D6 Bb5 A5 | G5 . Eb5 D5 . A4 D5 .' },
+      { type: 'triangle', vol: 0.3, seq: 'D3 . . . A2 . . . | G2 . . . D3 . . . | Eb3 . . . Bb2 . . . | A2 . . . D3 . . .' },
+      { type: 'taiko', vol: 0.18, seq: '. x . x . x . x | . x . x . x . x | . x . x . x . x | X . x . X . . .' }
+    ] },
+    // 楽屋の影：低い持続音と、8小節に一度だけ遠い締太鼓
+    rakuya: { bpm: 54, voices: [
+      { type: 'sine', vol: 0.13, seq: 'D2 - - - - - - - | D2 - - - - - - - | C2 - - - - - - - | D2 - - - - - - - | D2 - - - - - - - | Eb2 - - - - - - - | D2 - - - - - - - | D2 - - - - - - -' },
+      { type: 'taiko', vol: 0.12, seq: 'X . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . .' }
+    ] },
+    // 最終尋問：4小節ごとに一拍まるごと全パートが休む（8小節目は二拍）
+    ma: { bpm: 132, voices: [
+      { type: 'square', vol: 0.14, seq: 'A5 - G5 - F5 - E5 - | D5 - E5 F5 G5 - A5 - | Bb5 - A5 - G5 - F5 - | E5 - - - D5 - . . | A5 - G5 - F5 - E5 - | D5 - F5 - E5 - D5 - | C#5 - D5 - E5 - F5 - | E5 - - - . . . .' },
+      { type: 'sawtooth', vol: 0.075, seq: 'D2 D3 D2 D3 D2 D3 D2 D3 | Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 | G1 G2 G1 G2 G1 G2 G1 G2 | A1 A2 A1 A2 A1 A2 . . | D2 D3 D2 D3 D2 D3 D2 D3 | Bb1 Bb2 Bb1 Bb2 G1 G2 G1 G2 | A1 A2 A1 A2 A1 A2 A1 A2 | A1 A2 A1 A2 . . . .' },
+      { type: 'taiko', vol: 0.32, seq: 'X . x X . x X x | X . x X . x X x | X . x X . x X x | X . x X . x . . | X . x X . x X x | X . x X . x X x | X . x X . x X x | X . x X . . . .' }
+    ] },
     donto: { bpm: 120, voices: [
       { type: 'sine', vol: 0.2, seq: 'D5 - E5 - A5 - - G5 | A5 - Bb5 - A5 - G5 - | E5 - - D5 E5 - G5 - | A5 - - - - - . . | D6 - C6 - A5 - G5 - | A5 - G5 - E5 - D5 - | E5 - G5 - A5 - G5 E5 | D5 - - - - - . .' },
       { type: 'taiko', vol: 0.3, seq: 'x . x x x . x . | x . x x X . x . | x . x x x . x . | X . x . X . . .' }
@@ -368,7 +423,11 @@
     snow: { type: 'lowpass', f: 380, q: 0.4, v: 0.16 },
     morning: { type: 'bandpass', f: 1800, q: 0.3, v: 0.05 },
     room: { type: 'lowpass', f: 160, q: 0.7, v: 0.22 },
-    tick: { type: 'lowpass', f: 160, q: 0.7, v: 0.0, tick: true }
+    tick: { type: 'lowpass', f: 160, q: 0.7, v: 0.0, tick: true },
+    // 第三話：客席の気配／夜の路地／遠い掃除機
+    house: { type: 'bandpass', f: 520, q: 0.4, v: 0.06 },
+    alley_night: { type: 'lowpass', f: 300, q: 0.5, v: 0.09 },
+    vacuum: { type: 'bandpass', f: 240, q: 4, v: 0.05 }
   };
   function amb(name) {
     if (name && !AMB[name]) name = null;
@@ -394,6 +453,7 @@
   H.Sound = {
     seNames: Object.keys(SE),
     bgmNames: Object.keys(TRACKS),
+    ambNames: Object.keys(AMB),
     unlock: function () { ensure(); },
     se: function (name, arg) { if (!SE[name]) return; if (!ensure()) return; try { SE[name](arg); } catch (e) { } },
     bgm: bgm,

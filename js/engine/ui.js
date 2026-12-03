@@ -783,7 +783,11 @@
       }).join('') + (s.stamp ? '<div class="stamp small ' + s.stamp + '">' + (s.stamp === 'clear' ? '晴れ' : '要注意') + '</div>' : '') + '</div>';
     }
     det.innerHTML = '<div class="det-img">' + (cur.kind === 'profile' ? profileImgHTML(cur, 'big') : evImgHTML(cur, 'big')) + '</div>' +
-      '<div class="det-txt"><div class="det-name">' + esc(cur.name) + '</div><div class="det-desc">' + esc(cur.desc) + '</div>' + sus + '</div>';
+      '<div class="det-txt"><div class="det-name">' + esc(cur.name) + '</div><div class="det-desc">' + esc(cur.desc) + '</div>' + sus +
+      (cur.sound ? '<button class="det-listen" type="button">▶ 聴く</button>' : '') + '</div>';
+    /* 音のある証拠品（第三話の録音・テープ）：聴くボタン。音が出なくても説明文で遊べる */
+    var lb = det.querySelector('.det-listen');
+    if (lb) lb.addEventListener('click', function (e) { e.stopPropagation(); H.Sound.se(cur.sound); });
     show('rec-present', !!recOpt.present);
   }
   UI.recordSelect = function (tab, id) { recTab = tab; recSel[tab] = id; renderRecord(); };

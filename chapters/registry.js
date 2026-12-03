@@ -31,9 +31,13 @@
     collect: { set: 'tsumuji_memories', name: 'つむじ湯の記憶', total: 6 }
   });
   H.registry.add({
-    id: 'ch3', no: 3, title: '反証の高座', status: 'coming', unlock: { cleared: ['ch2'] },
-    kicker: '三年ぶりに開いた寄席の楽屋で、また人が死ぬ。',
-    teaser: '改装を終えて再開した寄席「霞座」。披露興行の夜、楽屋でひとりの囃子方が死んだ。（近日公開）'
+    id: 'ch3', no: 3, title: '反証の高座', status: 'available',
+    kicker: '4月。3年ぶりに開いた寄席の楽屋で、また人が死ぬ。',
+    synopsis: '改装を終えて再開した寄席「霞座」。披露興行の初日、追い出し太鼓が鳴り終わったあと、楽屋の奥でひとりの太鼓打ちが死んでいた。逮捕されたのは、彼に毎晩叱られていた前座の娘。彼女が留置場から指名したのは、3年前に同じ楽屋で前座をしていた弁護士、春日千景だった。――百二十人が聞いたあの太鼓は、誰の手だったのか。',
+    teaser: '改装を終えて再開した寄席「霞座」。披露興行の夜、楽屋でひとりの囃子方が死んだ。',
+    dir: 'chapters/ch3/',
+    files: ['assets.js', 'evidence.js', 'investigations.js', 'scenario_01_intro.js', 'scenario_02_day1.js', 'scenario_03_court1.js', 'scenario_04_day2.js', 'scenario_05_court2.js', 'scenario_06_epilogue.js'],
+    collect: { set: 'kasumiza_memories', name: '旧・霞座の名残', total: 6 }
   });
   H.registry.add({
     id: 'ch4', no: 4, title: '反証の芝浜', status: 'coming', unlock: { cleared: ['ch3'] },
